@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kiss Meter 💋</title>
+
+<!-- Aesthetic Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+font-family:'Poppins',sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd1dc,#ffe6f0);
+overflow:hidden;
+}
+
+/* Floating hearts */
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 6s linear infinite;
+opacity:0.6;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* Main card */
+.container{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+text-align:center;
+max-width:350px;
+width:90%;
+transition:0.3s;
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+color:#ff4d6d;
+}
+
+/* Progress bar */
+.meter{
+width:100%;
+height:20px;
+background:#ffe6ec;
+border-radius:20px;
+overflow:hidden;
+margin:20px 0;
+}
+
+.fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ff4d6d,#ff8fab);
+transition:0.4s;
+}
+
+/* Button */
+button{
+padding:12px 20px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* Glow when complete */
+.glow{
+box-shadow:0 0 20px #ff4d6d,0 0 40px #ff8fab;
+}
+
+/* Love message */
+.message{
+opacity:0;
+margin-top:15px;
+color:#ff4d6d;
+font-weight:600;
+transition:1s;
+}
+
+/* Music toggle */
+.music{
+position:absolute;
+top:20px;
+right:20px;
+background:white;
+border-radius:50%;
+padding:10px;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Music Toggle -->
+<div class="music" onclick="toggleMusic()">🎵</div>
+
+<audio id="bgmusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b2e6d.mp3?filename=romantic-piano-10962.mp3">
+</audio>
+
+<div class="container">
+
+<h1>Charge the Kiss Meter 💋</h1>
+
+<div class="meter">
+<div class="fill" id="fill"></div>
+</div>
+
+<button onclick="addKiss()">Give Kiss 😘</button>
+
+<div class="message" id="msg">
+You unlocked unlimited kisses 😍💋
+</div>
+
+</div>
+
+<script>
+
+let progress = 0;
+const fill = document.getElementById("fill");
+const msg = document.getElementById("msg");
+const music = document.getElementById("bgmusic");
+
+function addKiss(){
+
+if(progress < 100){
+
+progress += 10;
+
+fill.style.width = progress + "%";
+
+/* bounce animation */
+fill.style.transform="scale(1.05)";
+setTimeout(()=>fill.style.transform="scale(1)",200);
+
+}
+
+if(progress >= 100){
+
+document.querySelector(".container").classList.add("glow");
+
+msg.style.opacity = "1";
+
+createSparkles();
+
+}
+
+}
+
+/* floating hearts background */
+function createHeart(){
+
+const heart = document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+}
+
+setInterval(createHeart,800);
+
+
+/* sparkles when full */
+function createSparkles(){
+
+for(let i=0;i<30;i++){
+
+const sparkle=document.createElement("div");
+
+sparkle.className="heart";
+
+sparkle.innerHTML="💋";
+
+sparkle.style.left=Math.random()*100+"vw";
+
+sparkle.style.fontSize="24px";
+
+document.body.appendChild(sparkle);
+
+setTimeout(()=>sparkle.remove(),4000);
+
+}
+
+}
+
+/* music toggle */
+let playing=false;
+
+function toggleMusic(){
+
+if(!playing){
+music.play();
+playing=true;
+}else{
+music.pause();
+playing=false;
+}
+
+}
+
+</script>
+
+</body>
+</html>
