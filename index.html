@@ -22,7 +22,7 @@ overflow:hidden;
 cursor:pointer;
 }
 
-/* Glass aesthetic card */
+/* Glass card */
 .container{
 background:rgba(255,255,255,0.5);
 backdrop-filter:blur(15px);
@@ -78,7 +78,7 @@ transform:scale(1.1);
 box-shadow:0 0 25px #ff4d6d,0 0 50px #ff8fab;
 }
 
-/* Typing message */
+/* Message */
 .message{
 margin-top:15px;
 color:#ff4d6d;
@@ -92,6 +92,7 @@ opacity:0;
 transform:translateY(40px) scale(0.7);
 transition:1s ease;
 margin-top:20px;
+display:none; /* hidden initially */
 }
 
 .seal-container img{
@@ -157,8 +158,9 @@ box-shadow:0 5px 15px rgba(0,0,0,0.1);
 
 <div class="message" id="msg"></div>
 
+<!-- Seal image -->
 <div class="seal-container" id="seal">
-<img src="seal.png">
+<img src="./seal.png" alt="seal">
 </div>
 
 </div>
@@ -185,14 +187,16 @@ document.querySelector(".container").classList.add("glow");
 
 typeMessage("You unlocked unlimited kisses 😍💋");
 
-seal.classList.add("show-seal");
+/* FORCE SHOW seal */
+seal.style.display="block";
+setTimeout(()=>seal.classList.add("show-seal"),50);
 
 heartExplosion();
 }
 
 }
 
-/* Typing animation */
+/* typing animation */
 function typeMessage(text){
 
 let i=0;
@@ -206,30 +210,24 @@ if(i>=text.length) clearInterval(typing);
 
 }
 
-/* Floating hearts background */
-
+/* floating hearts background */
 function createHeart(){
 
 const heart=document.createElement("div");
 
 heart.className="heart";
-
 heart.innerHTML="💖";
-
 heart.style.left=Math.random()*100+"vw";
-
 heart.style.fontSize=(Math.random()*20+10)+"px";
 
 document.body.appendChild(heart);
 
 setTimeout(()=>heart.remove(),6000);
-
 }
 
 setInterval(createHeart,900);
 
-/* Heart explosion */
-
+/* heart explosion */
 function heartExplosion(){
 
 for(let i=0;i<40;i++){
@@ -237,41 +235,33 @@ for(let i=0;i<40;i++){
 const h=document.createElement("div");
 
 h.className="heart";
-
 h.innerHTML="💋";
-
 h.style.left="50%";
 h.style.top="50%";
 
 document.body.appendChild(h);
 
 setTimeout(()=>h.remove(),3000);
-
 }
 
 }
 
-/* Cursor heart trail */
-
+/* cursor heart trail */
 document.addEventListener("mousemove",e=>{
 
 const trail=document.createElement("div");
 
 trail.className="heart";
-
 trail.innerHTML="💗";
-
 trail.style.left=e.pageX+"px";
 trail.style.top=e.pageY+"px";
 
 document.body.appendChild(trail);
 
 setTimeout(()=>trail.remove(),1000);
-
 });
 
-/* Music toggle */
-
+/* music toggle */
 let playing=false;
 
 function toggleMusic(){
